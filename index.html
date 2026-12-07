@@ -133,7 +133,7 @@ img.hero{max-height:260px;width:auto;object-fit:contain}
         </g>
         <g fill="#ff5fa2"><path d="M222 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M14 196l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
       </svg>
-      <p class="lead" id="introText">Pepi, hay un regalo sorpresa escondido para ti. Tres preguntas, cada una más cerca de descubrirlo. ¿Lista?</p>
+      <p class="lead" id="introText">Pepi, Kuromi escondió un regalo sorpresa para ti. Tres preguntas, cada una más cerca de descubrirlo. ¿Lista?</p>
       <div class="center"><button class="btn pink" id="start">Empezar el juego</button></div>
     </section>
 
@@ -221,7 +221,8 @@ const CONFIG = {
   // Imagen propia del personaje (opcional). Sube el archivo al repositorio
   // junto a index.html y escribe su nombre, por ejemplo: "personaje.png".
   // Si lo dejas vacío, se usa la gatita murciélago dibujada.
-  imagen: "",
+  imagen: "kuromi-globos.png",       // portada
+  imagenMini: "kuromi-saluda.png",   // al lado de las preguntas y en el carro
 
   // El termómetro se calienta con cada respuesta correcta
   desde: "Bogotá 14°",
@@ -240,7 +241,7 @@ const CONFIG = {
       p: "¿Qué vas a necesitar para tu regalo?",
       o: ["Abrigo y bufanda", "Cobija y chocolate caliente", "Gafas de sol y bloqueador", "Paraguas y botas"], correcta: 2,
       si: "¡Sí! Va a hacer <b>mucho sol</b>. Y empaca también una piyama, porque esa noche <b>no dormimos en casa</b>…",
-      no: "Nop. Otra pista: vas a sudar un poquito 🥵" },
+      no: "Nop. Kuromi te da otra pista: vas a sudar un poquito 🥵" },
     { pista: "Pista 3 de 3 · ¡muy caliente!",
       p: "Última: ¿hacia dónde crees que vamos?",
       o: ["Piscina de virrey 😎🥵", "Fusagasugá", "Tierra caliente :D", "Kennedy"], correcta: 2,
@@ -270,10 +271,18 @@ $("tagYears").textContent = `${CONFIG.anos} años juntos`;
 $("tFrom").textContent = CONFIG.desde;
 $("tTo").textContent = CONFIG.hasta;
 
+const MINI = CONFIG.imagenMini || CONFIG.imagen;
 if (CONFIG.imagen){
-  ["heroImg","miniImg"].forEach(id => { $(id).src = CONFIG.imagen; $(id).classList.remove("hidden"); });
-  $("heroSvg").classList.add("hidden"); $("miniSvg").classList.add("hidden");
-  $("carPal").remove();
+  $("heroImg").src = CONFIG.imagen; $("heroImg").alt = "Kuromi";
+  $("heroImg").classList.remove("hidden"); $("heroSvg").classList.add("hidden");
+}
+if (MINI){
+  $("miniImg").src = MINI; $("miniImg").classList.remove("hidden"); $("miniSvg").classList.add("hidden");
+  const u = $("carPal"), im = document.createElementNS("http://www.w3.org/2000/svg", "image");
+  im.setAttribute("href", MINI);
+  im.setAttribute("x", "20"); im.setAttribute("y", "-26");
+  im.setAttribute("width", "28"); im.setAttribute("height", "32");
+  u.replaceWith(im);
 }
 
 function heat(n){
@@ -299,7 +308,7 @@ function render(){
 }
 
 function wiggle(){
-  const m = CONFIG.imagen ? $("miniImg") : $("miniSvg");
+  const m = MINI ? $("miniImg") : $("miniSvg");
   m.classList.remove("wiggle"); void m.getBoundingClientRect(); m.classList.add("wiggle");
 }
 
